@@ -10,13 +10,13 @@
   "theme_color": "#8DC63F",
   "icons": [
     {
-      "src": "assets/telebirr-logo.png",
+      "src": "assets/telebirr-logo.jpeg",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/telebirr-logo.png",
+      "src": "assets/telebirr-logo.jpeg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
