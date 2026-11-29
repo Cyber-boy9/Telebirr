@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Send Money - telebirr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#8DC63F" />
+<link rel="apple-touch-icon" href="assets/telebirr-logo.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="telebirr" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .sub-page-shell {
+      background-color: var(--tb-bg-gray);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow-y: auto;
+      position: relative;
+    }
+    .sub-page-header {
+      background-color: #FFFFFF;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      flex-shrink: 0;
+    }
+    .back-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      color: var(--tb-text-dark);
+    }
+    .sub-page-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--tb-text-dark);
+    }
+
+    /* Swipeable Image Carousel (Send Money & Receipt) */
+    .fayda-banner-container {
+      padding: 12px 14px 6px 14px;
+      flex-shrink: 0;
+    }
+    .banner-carousel-viewport {
+      width: 100%;
+      height: 82px;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      background-color: #093250;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      touch-action: pan-y;
+      user-select: none;
+      cursor: grab;
+    }
+    .banner-carousel-viewport:active {
+      cursor: grabbing;
+    }
+    .banner-carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .banner-carousel-track.dragging {
+      transition: none;
+    }
+    .banner-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .banner-slide-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .fayda-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      margin-top: 7px;
+    }
+    .fayda-dot {
+      width: 6px;
+      height: 6px;
+      border: none;
+      padding: 0;
+      border-radius: 50%;
+      background-color: #D1D5DB;
+      cursor: pointer;
+      transition: width 0.2s ease, border-radius 0.2s ease, background-color 0.2s ease;
+    }
+    .fayda-dot.active {
+      background-color: var(--tb-green);
+      width: 14px;
+      border-radius: 3px;
+    }
+
+    .send-form-card {
+      background-color: #FFFFFF;
+      margin: 8px 14px 14px 14px;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      flex-shrink: 0;
+    }
+    .input-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--tb-text-dark);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .phone-input-box {
+      border: 1.5px solid var(--tb-green);
+      border-radius: 10px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 8px;
+      margin-bottom: 16px;
+      background-color: #FFFFFF;
+    }
+    .phone-prefix {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--tb-text-dark);
+    }
+    .phone-number-field {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--tb-text-dark);
+      letter-spacing: 0.5px;
+    }
+    .input-action-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .input-action-icons button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 2px;
+    }
+
+    .next-action-btn {
+      width: 100%;
+      height: 44px;
+      background-color: #DDE5ED;
+      color: #9AA6B2;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: not-allowed;
+      transition: background 0.15s, color 0.15s;
+    }
+    .next-action-btn.active {
+      background-color: var(--tb-blue);
+      color: #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 130, 200, 0.25);
+    }
+
+    .recent-section-header {
+      padding: 0 16px 8px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--tb-text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .recent-clear-btn {
+      background: none;
+      border: none;
+      padding: 4px;
+      color: #8E95A2;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+    .recent-clear-btn.visible {
+      display: inline-flex;
+    }
+    .recent-clear-btn:hover {
+      color: #4B5563;
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+    .recent-clear-btn:active {
+      transform: scale(0.95);
+    }
+
+    .recent-list-card {
+      background-color: #FFFFFF;
+      margin: 0 14px 20px 14px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .recent-list-card.show {
+      display: flex;
+    }
+
+    .recent-receiver-row {
+      width: 100%;
+      background: #FFFFFF;
+      border: none;
+      border-bottom: 1px solid #F2F4F7;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: background-color 0.12s ease;
+    }
+    .recent-receiver-row:last-child {
+      border-bottom: none;
+    }
+    .recent-receiver-row:hover {
+      background-color: #FAFBFD;
+    }
+    .recent-receiver-row:active {
+      background-color: #F2F4F7;
+    }
+
+    .recent-receiver-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .recent-receiver-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background-color: #F3A530;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .recent-receiver-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: #22262E;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .recent-receiver-chevron {
+      color: #B6BCC6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .recent-empty-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    .recent-empty-container.hidden {
+      display: none;
+    }
+    .empty-graphic {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .empty-card-base {
+      width: 65px;
+      height: 75px;
+      background-color: var(--tb-green);
+      border-radius: 8px;
+      position: absolute;
+      left: 8px;
+      top: 5px;
+      display: flex;
+      align-items: flex-start;
+      padding-top: 10px;
+      justify-content: center;
+    }
+    .empty-sad-badge {
+      position: absolute;
+      right: 0;
+      bottom: 2px;
+      width: 40px;
+      height: 40px;
+      background-color: var(--tb-orange);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 11px;
+      border: 2px solid #FFFFFF;
+      line-height: 1;
+    }
+    .empty-label {
+      font-size: 14px;
+      color: var(--tb-text-muted);
+      font-weight: 500;
+    }
+
+    /* ==========================================
+       VIEW 2: AMOUNT & CUSTOM KEYPAD SCREEN
+       ========================================== */
+    .amount-view-container {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      background-color: var(--tb-bg-gray);
+    }
+    .amount-view-container.active {
+      display: flex;
+    }
+
+    .recipient-info-card {
+      background-color: #FFFFFF;
+      margin: 12px 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      flex-shrink: 0;
+    }
+
+    .recipient-avatar {
+      width: 42px;
+      height: 42px;
+      background-color: #F3A530;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .recipient-details h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--tb-text-dark);
+      margin-bottom: 2px;
+    }
+
+    .recipient-details p {
+      font-size: 13px;
+      color: var(--tb-text-muted);
+      font-weight: 500;
+    }
+
+    .amount-input-box-card {
+      background-color: #FFFFFF;
+      margin: 0 14px 12px 14px;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      flex: 1;
+    }
+
+    .amount-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--tb-text-dark);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .amount-field-row {
+      display: flex;
+      align-items: center;
+      border-bottom: 1.5px solid var(--tb-green);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .amount-display-val {
+      flex: 1;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--tb-text-dark);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      border-left: 2.5px solid var(--tb-green);
+      padding-left: 8px;
+    }
+
+    .amount-currency {
+      font-size: 15px;
+      color: var(--tb-text-muted);
+      font-weight: 600;
+      padding-left: 10px;
+      border-left: 1px solid #EEEEEE;
+    }
+
+    .notes-field {
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 14px;
+      color: #506b80;
+      width: 100%;
+      background: transparent;
+    }
+    .notes-field::placeholder {
+      color: #506b80;
+    }
+
+    /* Shared Custom Numeric Keypad */
+    .custom-numeric-keypad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 8px;
+      background-color: #E5E7EB;
+      border-top: 1px solid #DCDFE4;
+      flex-shrink: 0;
+    }
+
+    .keypad-btn {
+      background-color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 15px 0;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--tb-text-dark);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.1s;
+    }
+
+    .keypad-btn:active {
+      background-color: #F3F4F6;
+    }
+
+    .keypad-btn.zero-btn {
+      grid-column: span 2;
+    }
+
+    .keypad-btn.ok-btn {
+      background-color: #D3E5C4;
+      color: #FFFFFF;
+      grid-row: span 3;
+      font-size: 18px;
+      font-weight: 700;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .keypad-btn.ok-btn.active {
+      background-color: var(--tb-green);
+      color: #FFFFFF;
+    }
+    .keypad-btn.ok-btn.active:active {
+      background-color: var(--tb-green-dark);
+    }
+
+    /* ==========================================
+       VIEW 3: SUCCESSFUL TRANSACTION RECEIPT
+       ========================================== */
+    .receipt-screen {
+      position: absolute;
+      inset: 0;
+      background-color: #FFFFFF;
+      font-family: 'Roboto', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      z-index: 350;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 0 28px 0;
+      overflow-y: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    .receipt-screen.show {
+      display: flex;
+    }
+    .receipt-screen::-webkit-scrollbar {
+      display: none;
+    }
+
+    .receipt-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      flex-shrink: 0;
+    }
+
+    .receipt-action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #8EC641;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 400;
+      letter-spacing: -0.1px;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .receipt-action-link:active {
+      opacity: 0.7;
+      transform: scale(0.98);
+    }
+
+    .receipt-status-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .receipt-check-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: #8DC63F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .receipt-status-text {
+      margin-top: 10px;
+      color: #8DC63F;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: 0.1px;
+    }
+
+    .receipt-amount-section {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      margin-top: 44px;
+      margin-bottom: 32px;
+      flex-shrink: 0;
+    }
+
+    .receipt-amount-val {
+      color: #111111;
+      font-size: 34px;
+      font-weight: 400;
+      letter-spacing: -0.6px;
+      line-height: 1;
+    }
+
+    .receipt-amount-unit {
+      color: #555555;
+      font-size: 13px;
+      font-weight: 400;
+      margin-left: 6px;
+    }
+
+    .receipt-details-section {
+      padding: 0 28px;
+      flex-shrink: 0;
+    }
+
+    .receipt-details-divider {
+      border-top: 1px solid #EEEEEE;
+      padding-top: 20px;
+    }
+
+    .receipt-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13.5px;
+      line-height: 1.3;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+    .receipt-meta-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .receipt-meta-label {
+      color: #9E9E9E;
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+
+    .receipt-meta-value {
+      color: #222222;
+      font-weight: 400;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .receipt-qr-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 20px;
+    }
+
+    .receipt-qr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #8DC63F;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.1px;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .receipt-qr-btn:active {
+      opacity: 0.7;
+      transform: scale(0.98);
+    }
+
+    .receipt-banner-section {
+      padding: 0 12px;
+      margin-top: 20px;
+      flex-shrink: 0;
+    }
+
+    .receipt-banner-viewport {
+      width: 100%;
+      height: 118px;
+      border-radius: 10px;
+      overflow: hidden;
+      background-color: #093250;
+      position: relative;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+    .receipt-banner-viewport:active {
+      cursor: grabbing;
+    }
+
+    .receipt-pagination-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .receipt-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid #CCCCCC;
+      background-color: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .receipt-dot.active {
+      border-color: #8DC63F;
+    }
+    .receipt-dot.active::after {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: #8DC63F;
+    }
+
+    .receipt-footer-action {
+      display: flex;
+      justify-content: center;
+      margin-top: auto;
+      padding-top: 24px;
+      flex-shrink: 0;
+    }
+
+    .receipt-finished-btn {
+      width: 215px;
+      height: 46px;
+      border-radius: 8px;
+      border: 0;
+      background-color: #8DC63F;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(141, 198, 63, 0.25);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .receipt-finished-btn:hover {
+      background-color: #82b838;
+    }
+    .receipt-finished-btn:active {
+      transform: scale(0.985);
+    }
+
+    /* ==========================================
+       VIEW 4: PAYMENT QR CODE SCREEN
+       ========================================== */
+    .payment-qr-screen {
+      position: absolute;
+      inset: 0;
+      background-color: #FFFFFF;
+      z-index: 420;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .payment-qr-screen.show {
+      display: flex;
+    }
+
+    .payment-qr-topbar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px;
+      background-color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .payment-qr-back-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #262A33;
+      cursor: pointer;
+    }
+
+    .payment-qr-title {
+      font-family: sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: #1F2937;
+      line-height: 1.1;
+      letter-spacing: 0.2px;
+    }
+
+    .payment-qr-body {
+      padding: 12px 20px 28px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .payment-qr-card {
+      background-color: #F5F6F8;
+      border-radius: 16px;
+      padding: 28px 22px 30px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .payment-qr-heading {
+      font-family: sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: #1F2937;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .payment-qr-frame {
+      background-color: #EFEFF1;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 34px;
+    }
+
+    .payment-qr-img {
+      display: block;
+      width: 196px;
+      height: 196px;
+      object-fit: contain;
+      border-radius: 4px;
+      background-color: #FFFFFF;
+    }
+
+    .payment-qr-actions {
+      width: 100%;
+      max-width: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+    }
+
+    .payment-qr-icon-btn {
+      background: transparent;
+      border: 0;
+      padding: 8px;
+      border-radius: 10px;
+      color: #262A33;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+    .payment-qr-icon-btn:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+    .payment-qr-icon-btn:active {
+      transform: scale(0.94);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <div class="sub-page-shell">
+
+      <!-- VIEW A: Phone Number Input View -->
+      <div id="phoneView" style="display: flex; flex-direction: column; min-height: 100%;">
+        <div class="sub-page-header">
+          <button class="back-btn" onclick="window.location.href='index.html'">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <h2 class="sub-page-title">Send Money to Individual</h2>
+        </div>
+
+        <!-- Swipeable Send Money Banner Carousel -->
+        <div class="fayda-banner-container">
+          <div class="banner-carousel-viewport" id="sendBannerViewport" aria-label="Send money promotions">
+            <div class="banner-carousel-track" id="sendBannerTrack">
+              <div class="banner-slide" data-toast="Link your telebirr with FAYDA">
+                <img src="assets/fayda.jpg" alt="Link your telebirr with FAYDA" class="banner-slide-img" />
+              </div>
+              <div class="banner-slide" data-toast="Zemen Gebeya - Where Ethiopia Shops Digitally">
+                <img src="assets/zemenn.jpg" alt="Zemen Gebeya banner" class="banner-slide-img" />
+              </div>
+            </div>
+          </div>
+          <div class="fayda-dots" id="sendBannerDots">
+            <button type="button" class="fayda-dot active" data-index="0" aria-label="Banner slide 1"></button>
+            <button type="button" class="fayda-dot" data-index="1" aria-label="Banner slide 2"></button>
+          </div>
+        </div>
+
+        <div class="send-form-card">
+          <label class="input-label" for="phoneInput">Please Enter Mobile Number</label>
+          <div class="phone-input-box">
+            <span class="phone-prefix">+251</span>
+            <input type="tel" id="phoneInput" class="phone-number-field" maxlength="9" oninput="validatePhoneInput(this)" />
+            <div class="input-action-icons">
+              <button type="button" onclick="showToast('Scanning QR code...')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84BD38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
+              </button>
+              <button type="button" onclick="showToast('Opening Contacts...')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84BD38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </button>
+            </div>
+          </div>
+          <button id="nextBtn" class="next-action-btn" disabled onclick="handleNextClick()">Next</button>
+        </div>
+
+        <div class="recent-section-header">
+          <span>Recent</span>
+          <button type="button" id="recentClearBtn" class="recent-clear-btn" onclick="clearRecentReceivers()" aria-label="Clear recent receivers">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+              <path d="M10 11v6" />
+              <path d="M14 11v6" />
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Populated Recent Receivers List -->
+        <div class="recent-list-card" id="recentListCard"></div>
+
+        <!-- Empty State When No Recent Receivers -->
+        <div class="recent-empty-container" id="recentEmptyState">
+          <div class="empty-graphic">
+            <div class="empty-card-base">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="empty-sad-badge"><span>××</span><span style="font-size:9px;">︿</span></div>
+          </div>
+          <span class="empty-label">No recent receiver</span>
+        </div>
+      </div>
+
+      <!-- VIEW B: Amount & Keypad View -->
+      <div id="amountView" class="amount-view-container">
+        <div class="sub-page-header">
+          <button class="back-btn" onclick="backToPhoneView()">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <h2 class="sub-page-title">Send Money</h2>
+        </div>
+
+        <div class="recipient-info-card">
+          <div class="recipient-avatar">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg>
+          </div>
+          <div class="recipient-details">
+            <h3 id="recipientName">Abesan</h3>
+            <p id="recipientPhone">251923761596</p>
+          </div>
+        </div>
+
+        <div class="amount-input-box-card">
+          <span class="amount-label">Amount</span>
+          <div class="amount-field-row">
+            <div class="amount-display-val" id="amountDisplay"></div>
+            <span class="amount-currency">(ETB)</span>
+          </div>
+          <input type="text" class="notes-field" placeholder="Add notes(optional)" />
+        </div>
+
+        <!-- Amount Keypad -->
+        <div class="custom-numeric-keypad" id="amountKeypad">
+          <button class="keypad-btn" onclick="pressKey('1')">1</button>
+          <button class="keypad-btn" onclick="pressKey('2')">2</button>
+          <button class="keypad-btn" onclick="pressKey('3')">3</button>
+          <button class="keypad-btn" onclick="pressKey('del')">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+          </button>
+
+          <button class="keypad-btn" onclick="pressKey('4')">4</button>
+          <button class="keypad-btn" onclick="pressKey('5')">5</button>
+          <button class="keypad-btn" onclick="pressKey('6')">6</button>
+          <button class="keypad-btn ok-btn" id="keypadOkBtn" onclick="pressKey('ok')">OK</button>
+
+          <button class="keypad-btn" onclick="pressKey('7')">7</button>
+          <button class="keypad-btn" onclick="pressKey('8')">8</button>
+          <button class="keypad-btn" onclick="pressKey('9')">9</button>
+
+          <button class="keypad-btn zero-btn" onclick="pressKey('0')">0</button>
+          <button class="keypad-btn" onclick="pressKey('.')">.</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Confirmation Modal Bottom Sheet -->
+    <div class="confirmation-backdrop" id="confModalBackdrop" onclick="closeConfModal()">
+      <div class="confirmation-sheet" onclick="event.stopPropagation()">
+        <div class="conf-top-row">
+          <button class="conf-close-btn" onclick="closeConfModal()">×</button>
+          <div class="conf-title" id="confTitle">Send Money to Firafis</div>
+          <div style="width: 24px;"></div>
+        </div>
+
+        <div class="conf-total-display" id="confTotalDisplay">2.00 <span>ETB</span></div>
+
+        <div class="conf-card">
+          <div class="conf-row">
+            <span>Original Amount</span>
+            <span id="confOriginalAmount">1.00ETB</span>
+          </div>
+          <div class="conf-row">
+            <span>Service fee</span>
+            <span id="confServiceFee">1.00ETB</span>
+          </div>
+        </div>
+
+        <div class="conf-card">
+          <div style="font-size: 13px; font-weight: 600; color: #6B7280; margin-bottom: 8px;">Payment Method</div>
+          <div class="payment-method-box">
+            <div class="payment-method-left">
+              <div class="wallet-icon-wrap">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </div>
+              <div class="payment-info">
+                <h4>Balance</h4>
+                <p id="confAvailableBalance">Available Balance:4.98ETB</p>
+              </div>
+            </div>
+            <div class="check-badge">✓</div>
+          </div>
+        </div>
+
+        <button class="conf-send-btn" onclick="executeTransfer()">Send</button>
+      </div>
+    </div>
+
+    <!-- PIN Entry Overlay: Floating PIN Card + Bottom-Docked Keypad -->
+    <div class="pin-backdrop" id="pinModalBackdrop">
+      <div class="pin-modal-card" onclick="event.stopPropagation()">
+        <button class="pin-close-btn" onclick="closePinModal()">×</button>
+        <div class="pin-modal-title">Enter PIN</div>
+
+        <div class="pin-modal-amount" id="pinModalAmount">2.00 <span>ETB</span></div>
+
+        <div class="pin-dots-row">
+          <div class="pin-dot-box" id="pin0"></div>
+          <div class="pin-dot-box" id="pin1"></div>
+          <div class="pin-dot-box" id="pin2"></div>
+          <div class="pin-dot-box" id="pin3"></div>
+          <div class="pin-dot-box" id="pin4"></div>
+          <div class="pin-dot-box" id="pin5"></div>
+        </div>
+      </div>
+
+      <div class="custom-numeric-keypad pin-docked-keypad" onclick="event.stopPropagation()">
+        <button class="keypad-btn" onclick="pressPinKey('1')">1</button>
+        <button class="keypad-btn" onclick="pressPinKey('2')">2</button>
+        <button class="keypad-btn" onclick="pressPinKey('3')">3</button>
+        <button class="keypad-btn" onclick="pressPinKey('del')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+        </button>
+
+        <button class="keypad-btn" onclick="pressPinKey('4')">4</button>
+        <button class="keypad-btn" onclick="pressPinKey('5')">5</button>
+        <button class="keypad-btn" onclick="pressPinKey('6')">6</button>
+        <button class="keypad-btn ok-btn" id="pinKeypadOkBtn" onclick="pressPinKey('ok')">OK</button>
+
+        <button class="keypad-btn" onclick="pressPinKey('7')">7</button>
+        <button class="keypad-btn" onclick="pressPinKey('8')">8</button>
+        <button class="keypad-btn" onclick="pressPinKey('9')">9</button>
+
+        <button class="keypad-btn zero-btn" onclick="pressPinKey('0')">0</button>
+        <button class="keypad-btn" onclick="pressPinKey('.')">.</button>
+      </div>
+    </div>
+
+    <!-- Processing / Rotating Dots Loading Overlay -->
+    <div class="loading-backdrop" id="loadingBackdrop">
+      <div class="loading-card">
+        <div class="dots-spinner" aria-label="Processing transfer">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: Successful Transaction Receipt Screen -->
+    <main class="receipt-screen" id="receiptScreen">
+      <div>
+        <header class="receipt-top-bar">
+          <button type="button" onclick="downloadFullReceiptImage()" class="receipt-action-link">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8EC641" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12" />
+              <path d="M7.5 10.5L12 15l4.5-4.5" />
+              <path d="M4 16.5v2a1.5 1.5 0 0 0 1.5 1.5h13a1.5 1.5 0 0 0 1.5-1.5v-2" />
+            </svg>
+            <span>Download</span>
+          </button>
+
+          <button type="button" onclick="showToast('Preparing receipt for sharing...')" class="receipt-action-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8EC641" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span>Share</span>
+          </button>
+        </header>
+
+        <section class="receipt-status-section">
+          <div class="receipt-check-circle">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </div>
+          <span class="receipt-status-text">Successful</span>
+        </section>
+
+        <section class="receipt-amount-section">
+          <span class="receipt-amount-val" id="receiptAmount">-2.00</span>
+          <span class="receipt-amount-unit">(ETB)</span>
+        </section>
+
+        <section class="receipt-details-section">
+          <div class="receipt-details-divider">
+            <div class="receipt-meta-row">
+              <span class="receipt-meta-label">Transaction Time:</span>
+              <span class="receipt-meta-value" id="receiptTime">2026/11/29 13:31:40</span>
+            </div>
+
+            <div class="receipt-meta-row">
+              <span class="receipt-meta-label">Transaction Type:</span>
+              <span class="receipt-meta-value">Transfer Money</span>
+            </div>
+
+            <div class="receipt-meta-row">
+              <span class="receipt-meta-label">Transaction To:</span>
+              <span class="receipt-meta-value" id="receiptTo">Firafis</span>
+            </div>
+
+            <div class="receipt-meta-row">
+              <span class="receipt-meta-label">Transaction Number:</span>
+              <span class="receipt-meta-value" id="receiptNumber">DKT5T8TPEF</span>
+            </div>
+          </div>
+
+          <div class="receipt-qr-row">
+            <button type="button" onclick="openPaymentQrScreen()" class="receipt-qr-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8DC63F" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="6" y="6" width="1" height="1" fill="#8DC63F" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="17" y="6" width="1" height="1" fill="#8DC63F" />
+                <rect x="3" y="14" width="7" height="7" />
+                <rect x="6" y="17" width="1" height="1" fill="#8DC63F" />
+                <path d="M14 14h3v3h-3z" fill="#8DC63F" stroke="none" />
+                <path d="M19 14h2v2h-2z" fill="#8DC63F" stroke="none" />
+                <path d="M14 19h2v2h-2z" fill="#8DC63F" stroke="none" />
+                <path d="M18 18h3v3h-3z" fill="#8DC63F" stroke="none" />
+              </svg>
+              <span>QR Code</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Swipeable Receipt Banner Carousel -->
+        <section class="receipt-banner-section">
+          <div class="receipt-banner-viewport" id="receiptBannerViewport" aria-label="Receipt promotions">
+            <div class="banner-carousel-track" id="receiptBannerTrack">
+              <div class="banner-slide" data-toast="Link your telebirr with FAYDA">
+                <img src="assets/fayda.jpg" alt="Receipt banner 1" class="banner-slide-img" />
+              </div>
+              <div class="banner-slide" data-toast="Explore telebirr offers">
+                <img src="assets/zemenn.jpg" alt="Receipt banner 2" class="banner-slide-img" />
+              </div>
+            </div>
+          </div>
+
+          <div class="receipt-pagination-dots" id="receiptBannerDots">
+            <button type="button" class="receipt-dot active" data-index="0" aria-label="Receipt banner 1"></button>
+            <button type="button" class="receipt-dot" data-index="1" aria-label="Receipt banner 2"></button>
+          </div>
+        </section>
+      </div>
+
+      <footer class="receipt-footer-action">
+        <button type="button" onclick="finishReceiptAndGoHome()" class="receipt-finished-btn">
+          Finished
+        </button>
+      </footer>
+    </main>
+
+    <!-- VIEW 4: Payment QR Code Screen -->
+    <section class="payment-qr-screen" id="paymentQrScreen" aria-label="Payment QR Code">
+      <header class="payment-qr-topbar">
+        <button type="button" onclick="closePaymentQrScreen()" class="payment-qr-back-btn" aria-label="Back">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+        </button>
+        <h1 class="payment-qr-title">QR Code</h1>
+      </header>
+
+      <div class="payment-qr-body">
+        <div class="payment-qr-card">
+          <h2 class="payment-qr-heading">Payment QR Code</h2>
+
+          <div class="payment-qr-frame">
+            <img
+              id="paymentQrImage"
+              src="assets/qrcode.jpg"
+              alt="Payment QR Code"
+              class="payment-qr-img"
+            />
+          </div>
+
+          <div class="payment-qr-actions">
+            <button type="button" onclick="sharePaymentQrCode()" class="payment-qr-icon-btn" aria-label="Share QR Code">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+              </svg>
+            </button>
+
+            <button type="button" onclick="downloadPaymentQrCode()" class="payment-qr-icon-btn" aria-label="Download QR Code">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12" />
+                <path d="M7.5 10.5L12 15l4.5-4.5" />
+                <path d="M4 16.5v2a1.5 1.5 0 0 0 1.5 1.5h13a1.5 1.5 0 0 0 1.5-1.5v-2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+  
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+
+
+  <script src="js/app.js"></script>
+</body>
+</html>

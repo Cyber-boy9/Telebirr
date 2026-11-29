@@ -1,0 +1,25 @@
+{
+  "name": "telebirr",
+  "short_name": "telebirr",
+  "description": "telebirr mobile money web app",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#8DC63F",
+  "icons": [
+    {
+      "src": "assets/telebirr-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/telebirr-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

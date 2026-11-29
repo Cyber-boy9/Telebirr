@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>telebirr SuperApp Clone</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#8DC63F" />
+<link rel="apple-touch-icon" href="assets/telebirr-logo.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="telebirr" />
+</head>
+<body>
+
+  <div class="app-shell">
+    <header class="top-brand-bar">
+      <div class="brand-left">
+        <div class="ethio-logo-text">
+          <img width="114" height="55" src="assets/ethio-logo.png" alt="Ethio Telecom">
+        </div>
+      </div>
+
+      <div class="brand-right">
+        <div class="telebirr-logo-text">
+          <img width="114" height="44" src="assets/telebirr-logo.png" alt="Telebirr">
+        </div>
+      </div>
+    </header>
+
+    <section class="hero-section">
+      <div class="user-header">
+        <div class="user-info">
+          <div class="avatar-circle">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#FFFFFF">
+              <circle cx="12" cy="8" r="4.2"/>
+              <path d="M4.5 20.5C4.5 16.8 7.8 14.5 12 14.5C16.2 14.5 19.5 16.8 19.5 20.5H4.5Z"/>
+            </svg>
+          </div>
+          <div class="greeting-marquee-box">
+            <div class="greeting-marquee-track">
+              <span class="greeting-text">Selam, Firafis</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" onclick="showToast('Search services')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.35" y2="16.35"/></svg>
+          </button>
+          <button class="icon-btn" onclick="showToast('No new notifications')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </button>
+
+          <div class="lang-wrapper" id="langWrapper">
+            <div class="lang-selector" onclick="toggleLangMenu(event)">
+              <span id="langText">English</span>
+              <svg class="lang-chevron" width="12" height="12" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M7 10l5 5 5-5z"/></svg>
+            </div>
+            <div class="lang-dropdown-menu" id="langDropdown">
+              <button class="lang-option selected" onclick="selectLanguage('English', this)"><span>English</span><span class="check">✓</span></button>
+              <button class="lang-option" onclick="selectLanguage('አማርኛ', this)"><span>አማርኛ</span><span class="check"></span></button>
+              <button class="lang-option" onclick="selectLanguage('Afaan Oromoo', this)"><span>Afaan Oromoo</span><span class="check"></span></button>
+              <button class="lang-option" onclick="selectLanguage('ትግርኛ', this)"><span>ትግርኛ</span><span class="check"></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-balance-box">
+        <div class="balance-label-row">
+          <span>Balance (ETB)</span>
+          <button class="eye-toggle" onclick="toggleBalance('mainBal', '4.98', this)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <div class="main-balance-amount" id="mainBal">500</div>
+      </div>
+
+      <div class="sub-balances-row">
+        <div class="sub-balance-col">
+          <div class="sub-label-row">
+            <span style="font-size: ">Endekise (ETB)</span>
+            <button class="eye-toggle" onclick="toggleBalance('endekiseBal', '0.00', this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <div class="sub-amount" id="endekiseBal">0.00</div>
+        </div>
+        <div class="sub-balance-col right">
+          <div class="sub-label-row">
+            <span>Reward (ETB)</span>
+            <button class="eye-toggle" onclick="toggleBalance('rewardBal', '0.00', this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <div class="sub-amount" id="rewardBal">0.00</div>
+        </div>
+      </div>
+    </section>
+
+    <main class="main-sheet">
+      <div class="orange-banner">
+        <div class="orange-marquee-track">All-in-one app</div>
+      </div>
+
+      <div class="services-scroll-area">
+        <div class="services-grid">
+          <!-- Send Money Card triggers popup modal -->
+          <div class="service-card" onclick="toggleSendModal(true)">
+            <div class="service-icon-wrap">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#84BD38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M16 14h5"/><path d="M12 11V3"/><path d="M9 6l3-3 3 3"/></svg>
+            </div>
+            <span class="service-title">Send<br>Money</span>
+          </div>
+
+          <div class="service-card" onclick="showToast('Cash In/Out')">
+            <div class="service-icon-wrap">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#84BD38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="2"/><circle cx="12" cy="6" r="4"/><path d="M12 4.5v3M10.5 6h3"/><path d="M16 14.5h5"/></svg>
+            </div>
+            <span class="service-title">Cash In/<br>Out</span>
+          </div>
+
+          <div class="service-card" onclick="showToast('Airtime / Buy Package')">
+            <span class="promo-pill">Up to 35%</span>
+            <div class="service-icon-wrap">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#84BD38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="1.5"/><path d="M12 11v9"/><path d="M4 11l3-4M20 11l-3-4"/><circle cx="12" cy="5" r="1" fill="#84BD38"/><circle cx="9" cy="6.5" r="0.8" fill="#84BD38"/><circle cx="15" cy="6.5" r="0.8" fill="#84BD38"/></svg>
+            </div>
+            <span class="service-title">Airtime/<br>Buy<br>Package</span>
+          </div>
+
+          <!-- Zemen GEBEYA -->
+          <div class="service-card" onclick="showToast('Zemen GEBEYA')">
+            <div class="service-icon-wrap">
+              <img src="assets/zemen.jpeg" alt="Zemen GEBEYA" class="bank-logo-img zemen-round" />
+            </div>
+            <span class="service-title">Zemen<br>GEBEYA</span>
+          </div>
+
+          <!-- Financial Service With Dashen -->
+          <div class="service-card" onclick="showToast('Dashen Financial Service')">
+            <div class="service-icon-wrap">
+              <img src="assets/dashen.jpeg" alt="Dashen Bank" class="bank-logo-img" />
+            </div>
+            <span class="service-title">Financial<br>Service<br>With<br>Dashen</span>
+          </div>
+
+          <!-- Financial Service With CBE -->
+          <div class="service-card" onclick="showToast('CBE Financial Service')">
+            <div class="service-icon-wrap">
+              <img src="assets/cbe.jpeg" alt="Commercial Bank of Ethiopia" class="bank-logo-img" />
+            </div>
+            <span class="service-title">Financial<br>Service<br>With CBE</span>
+          </div>
+
+          <!-- Financial Service with Siinqee -->
+          <div class="service-card" onclick="showToast('Siinqee Financial Service')">
+            <div class="service-icon-wrap">
+              <img src="assets/siinqee.jpeg" alt="Siinqee Bank" class="bank-logo-img siinqee-wide" />
+            </div>
+            <span class="service-title">Financial<br>Service<br>with<br>Siinqee</span>
+          </div>
+
+          <div class="service-card" onclick="showToast('Transfer to Bank')">
+            <div class="service-icon-wrap">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="#84BD38"><path d="M12 3L2 8v2h20V8L12 3zm-7 9v6H3v2h18v-2h-2v-6h-3v6h-2.5v-6h-3v6H8v-6H5z"/></svg>
+            </div>
+            <span class="service-title">Transfer<br>to Bank</span>
+          </div>
+        </div>
+
+        <div class="scan-qr-wrapper">
+          <button class="scan-qr-btn" onclick="showToast('Opening QR Scanner...')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
+            <span class="scan-qr-text">Scan QR</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <button class="floating-pin-btn" onclick="showToast('Nearby Agents & Merchants')">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#84BD38"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+    </button>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" onclick="setActiveNav(this, 'Home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>Home</span></button>
+      <button class="nav-item" onclick="setActiveNav(this, 'Payment')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><circle cx="17" cy="15" r="2"/></svg><span>Payment</span></button>
+      <button class="nav-item" onclick="setActiveNav(this, 'Apps')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Apps</span></button>
+      <button class="nav-item" onclick="setActiveNav(this, 'Engage')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><circle cx="9.5" cy="12" r="0.8" fill="currentColor"/><circle cx="12.5" cy="12" r="0.8" fill="currentColor"/><circle cx="15.5" cy="12" r="0.8" fill="currentColor"/></svg><span>Engage</span></button>
+      <button class="nav-item" onclick="setActiveNav(this, 'Account')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.5 3.6-6 8-6s8 2.5 8 6"/></svg><span>Account</span></button>
+    </nav>
+
+    <!-- Send Money Popup Modal -->
+    <div class="modal-backdrop" id="sendModalBackdrop" onclick="toggleSendModal(false)">
+      <div class="send-money-popup" onclick="event.stopPropagation()">
+        <button class="popup-item" onclick="window.location.href='send-money.html'">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 11v6M22 14h-6"/></svg>
+          <span>To Individual</span>
+        </button>
+        <div class="popup-divider"></div>
+        <button class="popup-item" onclick="toggleSendModal(false); showToast('To Group selected')">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>To Group</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+  </div>
+  
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+
+
+  <script src="js/app.js"></script>
+</body>
+</html>
