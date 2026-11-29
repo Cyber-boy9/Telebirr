@@ -9,10 +9,8 @@ const PRECACHE_ASSETS = [
   './manifest.json',
   './assets/telebirr-logo.png',
   './assets/qrcode.jpg',
-  './assets/fayda-banner.png',
-  './assets/fayda-banner-2.png',
-  './assets/receipt-banner-1.png',
-  './assets/receipt-banner-2.png'
+  './assets/fayda.jpg',
+  './assets/zemenn.jpg'
 ];
 
 self.addEventListener('install', (event) => {
