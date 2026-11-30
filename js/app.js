@@ -379,8 +379,8 @@ const contactsDictionary = {
   "911223344": "Abebe Kebede",
   "933445566": "Chala Tadesse",
   "988776655": "Tigist Bekele",
-  "945682646": "Getachew Dagnaw",
-  "967452731": "Amanuel Dagnaw"
+  "945682646": "Getachew",
+  "967452731": "Amanuel"
 };
 
 function resolveRecipientName(rawPhoneNineDigits) {
