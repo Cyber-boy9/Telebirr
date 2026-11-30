@@ -1,7 +1,7 @@
 // ==========================================
 // 0. SHARED ACCOUNT BALANCE STATE (Syncs Home & Send Money)
 // ==========================================
-const DEFAULT_BALANCE = 4.98;
+const DEFAULT_BALANCE = 2000.98;
 const SERVICE_FEE_CENTS = 100; // 1.00 ETB in cents for exact decimal math
 const RECENT_RECEIVERS_KEY = 'tb_recent_receivers';
 const MAX_RECENT_RECEIVERS = 10;
