@@ -1,4 +1,4 @@
-const CACHE_NAME = 'telebirr-pwa-v4';
+const CACHE_NAME = 'telebirr-pwa-v3';
 
 const PRECACHE_ASSETS = [
   './',
