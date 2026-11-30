@@ -884,6 +884,99 @@
     .payment-qr-icon-btn:active {
       transform: scale(0.94);
     }
+    /* Compact receipt: fit the receipt and Finished button on one screen */
+.receipt-screen {
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  justify-content: space-between;
+  padding: max(8px, env(safe-area-inset-top)) 0
+           max(10px, env(safe-area-inset-bottom));
+}
+
+.receipt-screen > div:first-child {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.receipt-status-section {
+  margin-top: 4px;
+}
+
+.receipt-check-circle {
+  width: 50px;
+  height: 50px;
+}
+
+.receipt-status-text {
+  margin-top: 6px;
+}
+
+.receipt-amount-section {
+  margin-top: clamp(12px, 3vh, 28px);
+  margin-bottom: clamp(10px, 2.5vh, 24px);
+}
+
+.receipt-details-divider {
+  padding-top: 12px;
+}
+
+.receipt-meta-row {
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.receipt-qr-row {
+  margin-top: 10px;
+}
+
+.receipt-banner-section {
+  margin-top: 10px;
+}
+
+.receipt-banner-viewport {
+  height: clamp(72px, 14vh, 118px);
+}
+
+.receipt-pagination-dots {
+  margin-top: 8px;
+}
+
+.receipt-footer-action {
+  flex-shrink: 0;
+  margin-top: 8px;
+  padding-top: 0;
+  padding-bottom: 4px;
+}
+
+.receipt-finished-btn {
+  width: min(80%, 360px);
+  height: 52px;
+}
+
+/* Tighten spacing further on shorter screens */
+@media (max-height: 700px) {
+  .receipt-details-section {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .receipt-meta-row {
+    font-size: 12.5px;
+    margin-bottom: 7px;
+  }
+
+  .receipt-banner-viewport {
+    height: 72px;
+  }
+
+  .receipt-finished-btn {
+    height: 46px;
+  }
+    }
   </style>
 </head>
 <body>
