@@ -904,7 +904,7 @@ function openReceiptScreen(deductedTotalCents, recipientName, txNumber, txTimest
 }
 
 function finishReceiptAndGoHome() {
-  window.location.href = 'index.html';
+  window.location.replace('./index.html');
 }
 
 function submitPinTransfer() {
