@@ -1,4 +1,4 @@
-const CACHE_NAME = 'telebirr-pwa-v4';
+const CACHE_NAME = 'telebirr-pwa-v5';
 
 const PRECACHE_ASSETS = [
   './',
@@ -42,20 +42,26 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Navigation requests (page loads / switching between index.html and send-money.html)
+    // Return cached pages immediately, then refresh their cache in the background.
   if (event.request.mode === 'navigate') {
+    const networkUpdate = fetch(event.request).then((networkResponse) => {
+      if (networkResponse && networkResponse.status === 200) {
+        const copy = networkResponse.clone();
+        return caches.open(CACHE_NAME)
+          .then((cache) => cache.put(event.request, copy))
+          .then(() => networkResponse);
+      }
+      return networkResponse;
+    });
+
+    event.waitUntil(networkUpdate.then(() => undefined).catch(() => {}));
+
     event.respondWith(
-      fetch(event.request)
-        .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
-            const copy = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          }
-          return networkResponse;
-        })
-        .catch(() =>
-          caches.match(event.request)
-            .then((cached) => cached || caches.match('./index.html'))
-        )
+      caches.match(event.request).then((cachedResponse) => {
+        if (cachedResponse) return cachedResponse;
+
+        return networkUpdate.catch(() => caches.match('./index.html'));
+      })
     );
     return;
   }
