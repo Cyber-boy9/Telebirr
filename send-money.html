@@ -884,98 +884,150 @@
     .payment-qr-icon-btn:active {
       transform: scale(0.94);
     }
-    /* Compact receipt: fit the receipt and Finished button on one screen */
-.receipt-screen {
-  height: 100%;
-  height: 100dvh;
-  overflow: hidden;
-  justify-content: space-between;
-  padding: max(8px, env(safe-area-inset-top)) 0
-           max(10px, env(safe-area-inset-bottom));
-}
+    /* Full-screen receipt layout */
+    .receipt-screen {
+      height: 100%;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      padding: max(10px, env(safe-area-inset-top)) 18px
+               max(18px, env(safe-area-inset-bottom));
+    }
 
-.receipt-screen > div:first-child {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
+    .receipt-screen > div:first-child {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
 
-.receipt-status-section {
-  margin-top: 4px;
-}
+    .receipt-top-bar {
+      padding: clamp(2px, 0.8vh, 6px) 0 0;
+      margin-bottom: clamp(14px, 3vh, 28px);
+    }
 
-.receipt-check-circle {
-  width: 50px;
-  height: 50px;
-}
+    .receipt-action-link {
+      gap: 6px;
+      color: #8DC63F;
+      font-size: 14px;
+      letter-spacing: 0.1px;
+    }
 
-.receipt-status-text {
-  margin-top: 6px;
-}
+    .receipt-status-section {
+      margin-top: 0;
+    }
 
-.receipt-amount-section {
-  margin-top: clamp(12px, 3vh, 28px);
-  margin-bottom: clamp(10px, 2.5vh, 24px);
-}
+    .receipt-check-circle {
+      width: clamp(46px, 6.5vh, 54px);
+      height: clamp(46px, 6.5vh, 54px);
+      margin-bottom: clamp(6px, 1.1vh, 10px);
+    }
 
-.receipt-details-divider {
-  padding-top: 12px;
-}
+    .receipt-status-text {
+      margin-top: 0;
+      font-size: 14px;
+      font-weight: 400;
+    }
 
-.receipt-meta-row {
-  margin-bottom: 10px;
-  gap: 8px;
-}
+    .receipt-amount-section {
+      margin-top: clamp(22px, 4.5vh, 40px);
+      margin-bottom: clamp(14px, 2.6vh, 22px);
+    }
 
-.receipt-qr-row {
-  margin-top: 10px;
-}
+    .receipt-amount-val {
+      font-size: clamp(28px, 4vh, 32px);
+      letter-spacing: -0.4px;
+    }
 
-.receipt-banner-section {
-  margin-top: 10px;
-}
+    .receipt-details-section {
+      padding: 0 2px;
+    }
 
-.receipt-banner-viewport {
-  height: clamp(72px, 14vh, 118px);
-}
+    .receipt-details-divider {
+      border-top: 1px solid #EFEFEF;
+      padding-top: clamp(12px, 2.2vh, 18px);
+    }
 
-.receipt-pagination-dots {
-  margin-top: 8px;
-}
+    .receipt-meta-row {
+      min-height: 18px;
+      margin-bottom: clamp(9px, 1.6vh, 14px);
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.3;
+    }
 
-.receipt-footer-action {
-  flex-shrink: 0;
-  margin-top: 8px;
-  padding-top: 0;
-  padding-bottom: 4px;
-}
+    .receipt-meta-label {
+      color: #7A7A7A;
+    }
 
-.receipt-finished-btn {
-  width: min(80%, 360px);
-  height: 52px;
-}
+    .receipt-meta-value {
+      overflow-wrap: anywhere;
+    }
 
-/* Tighten spacing further on shorter screens */
-@media (max-height: 700px) {
-  .receipt-details-section {
-    padding-right: 20px;
-    padding-left: 20px;
-  }
+    .receipt-qr-row {
+      margin-top: clamp(10px, 1.8vh, 16px);
+    }
 
-  .receipt-meta-row {
-    font-size: 12.5px;
-    margin-bottom: 7px;
-  }
+    .receipt-qr-btn {
+      font-size: 13.5px;
+      font-weight: 500;
+    }
 
-  .receipt-banner-viewport {
-    height: 72px;
-  }
+    .receipt-banner-section {
+      margin-top: clamp(12px, 2.2vh, 20px);
+      padding: 0;
+    }
 
-  .receipt-finished-btn {
-    height: 46px;
-  }
+    .receipt-banner-viewport {
+      height: clamp(82px, 11.8vh, 106px);
+    }
+
+    .receipt-pagination-dots {
+      margin-top: clamp(6px, 1.1vh, 10px);
+    }
+
+    .receipt-footer-action {
+      flex-shrink: 0;
+      margin-top: clamp(8px, 1.5vh, 16px);
+      padding: 0;
+    }
+
+    .receipt-finished-btn {
+      width: min(54%, 360px);
+      min-width: 195px;
+      height: clamp(40px, 5.4vh, 44px);
+      border-radius: 6px;
+      font-size: 15px;
+      box-shadow: none;
+    }
+
+    @media (max-height: 700px) {
+      .receipt-top-bar {
+        margin-bottom: 12px;
+      }
+
+      .receipt-amount-section {
+        margin-top: 14px;
+        margin-bottom: 10px;
+      }
+
+      .receipt-meta-row {
+        margin-bottom: 7px;
+        font-size: 12.5px;
+      }
+
+      .receipt-banner-section {
+        margin-top: 10px;
+      }
+
+      .receipt-banner-viewport {
+        height: 72px;
+      }
+
+      .receipt-finished-btn {
+        height: 40px;
+      }
     }
   </style>
 </head>
@@ -1266,6 +1318,11 @@
             <div class="receipt-meta-row">
               <span class="receipt-meta-label">Transaction Number:</span>
               <span class="receipt-meta-value" id="receiptNumber">DKT5T8TPEF</span>
+            </div>
+
+            <div class="receipt-meta-row">
+              <span class="receipt-meta-label">Service Fee:</span>
+              <span class="receipt-meta-value" id="receiptFee">-1.00 ETB</span>
             </div>
           </div>
 
