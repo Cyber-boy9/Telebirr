@@ -422,6 +422,7 @@ let isProcessingPin = false;
 
 let lastReceiptData = {
   amountText: "-2.00",
+  feeText: "-1.00 ETB",
   timestamp: "",
   recipientName: "Unknown",
   phone: "",
@@ -636,7 +637,7 @@ function buildFullReceiptCanvas(imgEl, receiptData) {
   try {
     const scale = 2;
     const logicalWidth = 420;
-    const logicalHeight = 760;
+    const logicalHeight = 800;
     const canvas = document.createElement('canvas');
     canvas.width = logicalWidth * scale;
     canvas.height = logicalHeight * scale;
@@ -724,7 +725,8 @@ function buildFullReceiptCanvas(imgEl, receiptData) {
       { label: 'Transaction Time:', value: txTime },
       { label: 'Transaction Type:', value: 'Transfer Money' },
       { label: 'Transaction To:', value: txTo },
-      { label: 'Transaction Number:', value: txNumber }
+      { label: 'Transaction Number:', value: txNumber },
+      { label: 'Service Fee:', value: document.getElementById('receiptFee')?.textContent?.trim() || receiptData.feeText || '-1.00 ETB' }
     ];
 
     let rowY = dividerY + 34;
@@ -881,11 +883,13 @@ function copyQrPayloadFallback(text) {
   }
 }
 
-function openReceiptScreen(deductedTotalCents, recipientName, txNumber, txTimestamp) {
-  const formattedNeg = `-${formatCentsToETB(deductedTotalCents)}`;
+function openReceiptScreen(amountCents, feeCents, recipientName, txNumber, txTimestamp) {
+  const formattedNeg = `-${formatCentsToETB(amountCents)}`;
+  const formattedFee = `-${formatCentsToETB(feeCents)} ETB`;
 
   lastReceiptData = {
     amountText: formattedNeg,
+    feeText: formattedFee,
     timestamp: txTimestamp,
     recipientName,
     phone: currentEnteredPhone,
@@ -893,6 +897,7 @@ function openReceiptScreen(deductedTotalCents, recipientName, txNumber, txTimest
   };
 
   document.getElementById('receiptAmount').textContent = formattedNeg;
+  document.getElementById('receiptFee').textContent = formattedFee;
   document.getElementById('receiptTime').textContent = txTimestamp;
   document.getElementById('receiptTo').textContent = recipientName;
   document.getElementById('receiptNumber').textContent = txNumber;
@@ -931,7 +936,7 @@ function submitPinTransfer() {
   isProcessingPin = false;
   setAmountKeypadHidden(false);
 
-  openReceiptScreen(pendingTotalCents, recipientName, txNumber, txTimestamp);
+  openReceiptScreen(pendingOriginalCents, SERVICE_FEE_CENTS, recipientName, txNumber, txTimestamp);
 }
 
 function startPinProcessing() {
